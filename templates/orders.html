@@ -6,6 +6,10 @@
   <title>TQM RMS - Orders</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
+  <style>
+    .food-img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .item { overflow: hidden; }
+  </style>
 </head>
 <body>
   <aside class="sidebar">
@@ -19,65 +23,52 @@
     <a href="/accessibility">Accessibility</a>
   </aside>
   <main class="main">
-    <div class="top">
-      <h1>Orders</h1>
-      <button class="btn" type="button" onclick="toggleDark()">🌙 Dark Mode</button>
-    </div>
-
+    <div class="top"><h1>Orders</h1><button class="btn" type="button" onclick="toggleDark()">🌙 Dark Mode</button></div>
     <div class="card">
       <h3>Menu - Click to Add</h3>
       <div class="menu" id="menu">
         {% for m in menu %}
-        <!-- FIX: was onclick="addItem({{ m.id }}, '{{ m.name }}', {{ m.price }})" - nested quotes broke HTML -->
-        <!-- NOW: data-id / data-name / data-price + JS listener - no quotes inside quotes -->
         <div class="item menu-item" data-id="{{ m.id }}" data-name="{{ m.name }}" data-price="{{ m.price }}">
+          <!-- Image: static/images/<image> - see mapping below in comment -->
+          <!-- Paneer= paneer.jpg, Biryani=biryani.jpg, Dal=dal.jpg, Naan=naan.jpg, Pizza=pizza.jpg, Burger=burger.jpg, Drink=drink.jpg, Manchurian=manchurian.jpg -->
+          {% if m.name == 'Paneer Butter Masala' %}<img class="food-img" src="{{ url_for('static', filename='images/paneer.jpg') }}" alt="Paneer Butter Masala">
+          {% elif m.name == 'Veg Biryani' %}<img class="food-img" src="{{ url_for('static', filename='images/biryani.jpg') }}" alt="Veg Biryani">
+          {% elif m.name == 'Dal Makhani' %}<img class="food-img" src="{{ url_for('static', filename='images/dal.jpg') }}" alt="Dal Makhani">
+          {% elif m.name == 'Butter Naan' %}<img class="food-img" src="{{ url_for('static', filename='images/naan.jpg') }}" alt="Butter Naan">
+          {% elif m.name == 'Pizza' %}<img class="food-img" src="{{ url_for('static', filename='images/pizza.jpg') }}" alt="Pizza">
+          {% elif m.name == 'Burger' %}<img class="food-img" src="{{ url_for('static', filename='images/burger.jpg') }}" alt="Burger">
+          {% elif m.name == 'Cold Drink' %}<img class="food-img" src="{{ url_for('static', filename='images/drink.jpg') }}" alt="Cold Drink">
+          {% elif m.name == 'Manchurian' %}<img class="food-img" src="{{ url_for('static', filename='images/manchurian.jpg') }}" alt="Manchurian">
+          {% endif %}
           <b>{{ m.name }}</b><br>₹{{ m.price }}<br><small>{{ m.category }}</small>
         </div>
         {% endfor %}
       </div>
+      <p style="margin-top:10px;color:#64748b">Tip: If an image is missing, check static/images/ folder - file name must match exactly (paneer.jpg, biryani.jpg, etc.)</p>
     </div>
-
     <div class="grid2">
-      <div class="card">
-        <h3>Current Order</h3>
-        <div id="cart">Cart is empty</div>
-        <label for="cust">Customer Name</label>
-        <input id="cust" type="text" placeholder="Customer Name">
-        <label for="table">Table No</label>
-        <input id="table" type="number" placeholder="Table No">
-        <button class="btn" type="button" onclick="placeOrder()">Place Order</button>
-        <p id="msg"></p>
-      </div>
-      <div class="card">
-        <h3>All Orders</h3>
+      <div class="card"><h3>Current Order</h3><div id="cart">Cart is empty</div>
+        <label for="cust">Customer Name</label><input id="cust" type="text" placeholder="Customer Name">
+        <label for="table">Table No</label><input id="table" type="number" placeholder="Table No">
+        <button class="btn" type="button" onclick="placeOrder()">Place Order</button><p id="msg"></p></div>
+      <div class="card"><h3>All Orders</h3>
         {% for o in orders %}
-        <p>
-          #{{ o.id }} {{ o.customer }} - ₹{{ o.amount }} -
-          <!-- FIX: was onchange="changeStatus({{ o.id }}, this.value)" - same quote problem -->
+        <p>#{{ o.id }} {{ o.customer }} - ₹{{ o.amount }} -
           <select class="status-select" data-id="{{ o.id }}">
             <option value="Pending" {% if o.status == 'Pending' %}selected{% endif %}>Pending</option>
             <option value="Preparing" {% if o.status == 'Preparing' %}selected{% endif %}>Preparing</option>
             <option value="Completed" {% if o.status == 'Completed' %}selected{% endif %}>Completed</option>
-          </select>
-        </p>
-        {% endfor %}
-      </div>
+          </select></p>
+        {% endfor %}</div>
     </div>
   </main>
-
   <script src="{{ url_for('static', filename='script.js') }}"></script>
   <script>
-    // Menu click - replaces inline onclick with quotes
     document.querySelectorAll('.menu-item').forEach(function(el){
-      el.addEventListener('click', function(){
-        addItem(Number(el.getAttribute('data-id')), el.getAttribute('data-name'), Number(el.getAttribute('data-price')));
-      });
+      el.addEventListener('click', function(){ addItem(Number(el.getAttribute('data-id')), el.getAttribute('data-name'), Number(el.getAttribute('data-price'))); });
     });
-    // Status change - replaces inline onchange
     document.querySelectorAll('.status-select').forEach(function(sel){
-      sel.addEventListener('change', function(){
-        changeStatus(Number(sel.getAttribute('data-id')), sel.value);
-      });
+      sel.addEventListener('change', function(){ changeStatus(Number(sel.getAttribute('data-id')), sel.value); });
     });
   </script>
 </body>
