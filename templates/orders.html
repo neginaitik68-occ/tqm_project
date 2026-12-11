@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
   <style>
-    .food-img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; }
-    .item { overflow: hidden; }
+    .food-img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 8px; background: #e2e8f0; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    .item { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0 0 12px 0; cursor: pointer; background: #fff; }
+    .item b, .item small { padding: 0 10px; display: block; }
   </style>
 </head>
 <body>
@@ -25,26 +27,50 @@
   <main class="main">
     <div class="top"><h1>Orders</h1><button class="btn" type="button" onclick="toggleDark()">🌙 Dark Mode</button></div>
     <div class="card">
-      <h3>Menu - Click to Add</h3>
+      <h3>Menu - Click to Add (Photos Auto From Internet)</h3>
       <div class="menu" id="menu">
-        {% for m in menu %}
-        <div class="item menu-item" data-id="{{ m.id }}" data-name="{{ m.name }}" data-price="{{ m.price }}">
-          <!-- Image: static/images/<image> - see mapping below in comment -->
-          <!-- Paneer= paneer.jpg, Biryani=biryani.jpg, Dal=dal.jpg, Naan=naan.jpg, Pizza=pizza.jpg, Burger=burger.jpg, Drink=drink.jpg, Manchurian=manchurian.jpg -->
-          {% if m.name == 'Paneer Butter Masala' %}<img class="food-img" src="{{ url_for('static', filename='images/paneer.jpg') }}" alt="Paneer Butter Masala">
-          {% elif m.name == 'Veg Biryani' %}<img class="food-img" src="{{ url_for('static', filename='images/biryani.jpg') }}" alt="Veg Biryani">
-          {% elif m.name == 'Dal Makhani' %}<img class="food-img" src="{{ url_for('static', filename='images/dal.jpg') }}" alt="Dal Makhani">
-          {% elif m.name == 'Butter Naan' %}<img class="food-img" src="{{ url_for('static', filename='images/naan.jpg') }}" alt="Butter Naan">
-          {% elif m.name == 'Pizza' %}<img class="food-img" src="{{ url_for('static', filename='images/pizza.jpg') }}" alt="Pizza">
-          {% elif m.name == 'Burger' %}<img class="food-img" src="{{ url_for('static', filename='images/burger.jpg') }}" alt="Burger">
-          {% elif m.name == 'Cold Drink' %}<img class="food-img" src="{{ url_for('static', filename='images/drink.jpg') }}" alt="Cold Drink">
-          {% elif m.name == 'Manchurian' %}<img class="food-img" src="{{ url_for('static', filename='images/manchurian.jpg') }}" alt="Manchurian">
-          {% endif %}
-          <b>{{ m.name }}</b><br>₹{{ m.price }}<br><small>{{ m.category }}</small>
+        <!-- Paneer Butter Masala -->
+        <div class="item menu-item" data-id="1" data-name="Paneer Butter Masala" data-price="180">
+          <img class="food-img" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80&auto=format&fit=crop'" alt="Paneer Butter Masala">
+          <b>Paneer Butter Masala</b><br><span style="padding:0 10px">₹180</span><br><small>Main Course</small>
         </div>
-        {% endfor %}
+        <!-- Veg Biryani -->
+        <div class="item menu-item" data-id="2" data-name="Veg Biryani" data-price="150">
+          <img class="food-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80&auto=format&fit=crop'" alt="Veg Biryani">
+          <b>Veg Biryani</b><br><span style="padding:0 10px">₹150</span><br><small>Main Course</small>
+        </div>
+        <!-- Dal Makhani -->
+        <div class="item menu-item" data-id="3" data-name="Dal Makhani" data-price="140">
+          <img class="food-img" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80&auto=format&fit=crop'" alt="Dal Makhani">
+          <b>Dal Makhani</b><br><span style="padding:0 10px">₹140</span><br><small>Main Course</small>
+        </div>
+        <!-- Butter Naan -->
+        <div class="item menu-item" data-id="4" data-name="Butter Naan" data-price="40">
+          <img class="food-img" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80&auto=format&fit=crop'" alt="Butter Naan">
+          <b>Butter Naan</b><br><span style="padding:0 10px">₹40</span><br><small>Bread</small>
+        </div>
+        <!-- Pizza -->
+        <div class="item menu-item" data-id="5" data-name="Pizza" data-price="200">
+          <img class="food-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80&auto=format&fit=crop'" alt="Pizza">
+          <b>Pizza</b><br><span style="padding:0 10px">₹200</span><br><small>Fast Food</small>
+        </div>
+        <!-- Burger -->
+        <div class="item menu-item" data-id="6" data-name="Burger" data-price="120">
+          <img class="food-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80&auto=format&fit=crop'" alt="Burger">
+          <b>Burger</b><br><span style="padding:0 10px">₹120</span><br><small>Fast Food</small>
+        </div>
+        <!-- Cold Drink -->
+        <div class="item menu-item" data-id="7" data-name="Cold Drink" data-price="50">
+          <img class="food-img" src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=400&q=80&auto=format&fit=crop'" alt="Cold Drink">
+          <b>Cold Drink</b><br><span style="padding:0 10px">₹50</span><br><small>Beverage</small>
+        </div>
+        <!-- Manchurian -->
+        <div class="item menu-item" data-id="8" data-name="Manchurian" data-price="130">
+          <img class="food-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&q=80&auto=format&fit=crop" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80&auto=format&fit=crop'" alt="Manchurian">
+          <b>Manchurian</b><br><span style="padding:0 10px">₹130</span><br><small>Chinese</small>
+        </div>
       </div>
-      <p style="margin-top:10px;color:#64748b">Tip: If an image is missing, check static/images/ folder - file name must match exactly (paneer.jpg, biryani.jpg, etc.)</p>
+      <p style="margin-top:12px;color:#64748b">Photos load automatically from internet. No local images folder needed. Internet must be ON.</p>
     </div>
     <div class="grid2">
       <div class="card"><h3>Current Order</h3><div id="cart">Cart is empty</div>
